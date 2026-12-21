@@ -77,6 +77,15 @@ stow --dir ~/dotfiles --target ~ --no-folding --restow <package>
 
 ## Updating
 
+In fish, two abbreviations cover the usual cases:
+
+- `bup` → `brew upgrade && brew cleanup`: upgrade everything (including Claude Code and Codex) and clear old versions.
+- `bbund` → `brew bundle --file ~/dotfiles/Brewfile`: install anything newly added to the Brewfile.
+
+Apps that update themselves (Slack, Ardia, Antigravity, T3 Code) are skipped by `brew upgrade`; that's expected.
+
+Other Brewfile commands:
+
 ```bash
 brew bundle --file=~/dotfiles/Brewfile            # install anything new
 brew bundle cleanup --file=~/dotfiles/Brewfile    # list what's installed but not in the Brewfile

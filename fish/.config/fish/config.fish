@@ -10,6 +10,10 @@ fish_add_path ~/.local/bin
 if status is-interactive
     set -g fish_greeting
 
+    # Homebrew: upgrade everything, or install what's new in the Brewfile
+    abbr --add bup 'brew upgrade && brew cleanup'
+    abbr --add bbund 'brew bundle --file ~/dotfiles/Brewfile'
+
     type -q starship; and starship init fish | source
     type -q zoxide; and zoxide init fish | source
     type -q fzf; and fzf --fish | source
