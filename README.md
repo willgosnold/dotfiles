@@ -11,7 +11,21 @@ git clone https://github.com/willgosnold/dotfiles.git ~/dotfiles
 ~/dotfiles/install.sh
 ```
 
-`install.sh` installs Homebrew if needed, runs `brew bundle`, symlinks the configs, and makes Homebrew bash the login shell. It's safe to re-run.
+`install.sh` installs Homebrew if needed, runs `brew bundle`, symlinks the configs, makes Homebrew bash the login shell, and sets up an SSH key for GitHub. It's safe to re-run.
+
+## SSH key
+
+Each Mac gets its own key at `~/.ssh/id_ed25519`, named after the computer. The script:
+
+1. creates the key if it doesn't exist. It first asks for a computer name, showing the current one as the default: press Enter to keep it, or type a new name to use it for the key and rename the Mac. Then you choose a passphrase,
+2. stores the passphrase in the macOS Keychain, so you only type it once,
+3. signs in to `gh` if needed, with permission to manage SSH keys,
+4. uploads the key to GitHub unless it's already there,
+5. sets `gh` to use SSH, so `gh repo clone` uses `git@github.com:` addresses.
+
+Repos cloned over HTTPS keep using HTTPS. If you lose a Mac, delete its key at https://github.com/settings/keys.
+
+If your GitHub organization uses SSO, authorize the key there: **Configure SSO** next to the key, then **Authorize**.
 
 ## Shells
 
@@ -30,6 +44,7 @@ Each top-level folder is a Stow package that mirrors `$HOME`:
 | `starship` | `~/.config/starship.toml`         |
 | `git`      | `~/.gitconfig`                    |
 | `ghostty`  | `~/.config/ghostty/config`        |
+| `ssh`      | `~/.ssh/config`                   |
 
 To add a package, create `<name>/` with the files at their paths relative to `$HOME`, then add `<name>` to `PACKAGES` in `install.sh`.
 
