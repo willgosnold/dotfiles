@@ -1,3 +1,8 @@
+# Take over apps that are already installed (e.g. downloaded by hand) instead of
+# failing because the app already exists. For apps that update themselves this
+# always works; for others the installed version must match Homebrew's.
+cask_args adopt: true
+
 # Taps
 tap "ardia-browser/tap"
 

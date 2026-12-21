@@ -25,7 +25,11 @@ fi
 
 # 2. Packages and apps
 echo "==> Installing Brewfile"
-brew bundle --file="$DOTFILES/Brewfile"
+# Don't stop the whole setup if one app fails (e.g. an existing app that can't
+# be adopted); report it and carry on.
+if ! brew bundle --file="$DOTFILES/Brewfile"; then
+  echo "==> Some Brewfile entries failed (see above). Fix them, then re-run install.sh." >&2
+fi
 
 # 3. Symlink configs into $HOME. Stow refuses to overwrite existing files:
 #    move any conflicting file it reports out of the way and re-run.
