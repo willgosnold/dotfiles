@@ -6,25 +6,21 @@ macOS setup: Homebrew packages and apps from a `Brewfile`, configs symlinked int
 
 ## Install
 
-The repo is private, so a new Mac needs `gh` signed in before it can clone:
+On a new Mac:
 
 ```bash
-# 1. Homebrew (also installs git)
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-eval "$(/opt/homebrew/bin/brew shellenv)"
+# 1. Apple's Command Line Tools (git, compilers). Click Install in the dialog
+#    and wait for it to finish before going on.
+xcode-select --install
 
-# 2. gh, signed in through the browser
-brew install gh
-gh auth login --web --git-protocol https
-
-# 3. Clone and run
-gh repo clone willgosnold/dotfiles ~/dotfiles
+# 2. Clone and run
+git clone https://github.com/willgosnold/dotfiles.git ~/dotfiles
 ~/dotfiles/install.sh
 ```
 
-When `gh auth login` asks **"Authenticate Git with your GitHub credentials?"**, answer **No**. "Yes" writes a `~/.gitconfig`, which Stow then refuses to replace. The `.gitconfig` in this repo sets up the same thing.
+`install.sh` installs Homebrew, runs `brew bundle`, symlinks the configs, makes Homebrew bash the login shell, sets up your work email, signs you in to GitHub with `gh` (in the browser), and sets up an SSH key. It's safe to re-run.
 
-`install.sh` runs `brew bundle`, symlinks the configs, makes Homebrew bash the login shell, sets up your work email, and sets up an SSH key for GitHub. It's safe to re-run.
+This repo is public, so keep secrets and work details out of it. Machine-specific settings go in local files such as `~/.gitconfig.local`.
 
 ## Work email
 
