@@ -4,7 +4,7 @@
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PACKAGES=(bash fish starship git ghostty mise claude codex)
+PACKAGES=(bash fish starship git ghostty)
 
 if [[ "$(uname -s)" != "Darwin" ]]; then
   echo "This setup targets macOS (the Brewfile uses casks)." >&2

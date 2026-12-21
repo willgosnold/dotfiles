@@ -30,9 +30,6 @@ Each top-level folder is a Stow package that mirrors `$HOME`:
 | `starship` | `~/.config/starship.toml`         |
 | `git`      | `~/.gitconfig`                    |
 | `ghostty`  | `~/.config/ghostty/config`        |
-| `mise`     | `~/.config/mise/config.toml`      |
-| `codex`    | `~/.codex/AGENTS.md` (global agent instructions) |
-| `claude`   | `~/.claude/CLAUDE.md` (imports the Codex `AGENTS.md`) |
 
 To add a package, create `<name>/` with the files at their paths relative to `$HOME`, then add `<name>` to `PACKAGES` in `install.sh`.
 

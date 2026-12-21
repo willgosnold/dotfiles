@@ -1,5 +1,0 @@
-# Language runtimes. CLI tools (gh, claude, codex) come from the Brewfile.
-[tools]
-bun = "latest"
-node = "26.8.1"
-python = "latest"
