@@ -22,3 +22,8 @@
 [credential "https://gist.github.com"]
 	helper =
 	helper = !gh auth git-credential
+
+# Machine-specific settings (e.g. work email), written by install.sh. Not in the repo.
+# Keep this last so it can override anything above.
+[include]
+	path = ~/.gitconfig.local

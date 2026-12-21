@@ -48,7 +48,37 @@ if [[ "$(dscl . -read "/Users/$USER" UserShell | awk '{print $2}')" != "$BASH_PA
   chsh -s "$BASH_PATH"
 fi
 
-# 5. Per-machine SSH key for GitHub, protected by a passphrase kept in the Keychain.
+# 5. Work email for work repos, picked by the repo's GitHub organization, so it
+#    works in any folder at any company. Answers go in ~/.gitconfig.local (not in
+#    this repo), which ~/.gitconfig includes. Asked once per machine: delete
+#    ~/.gitconfig.local and re-run to be asked again.
+LOCAL_GITCONFIG="$HOME/.gitconfig.local"
+if [[ ! -f "$LOCAL_GITCONFIG" ]]; then
+  read -rp "Work email (leave blank to skip): " WORK_EMAIL
+  WORK_ORGS=""
+  if [[ -n "$WORK_EMAIL" ]]; then
+    read -rp "Work GitHub organization(s), space-separated: " WORK_ORGS
+  fi
+  {
+    echo "# Machine-specific git settings, written by ~/dotfiles/install.sh."
+    echo "# Delete this file and re-run install.sh to be asked again."
+    if [[ -n "$WORK_EMAIL" && -n "$WORK_ORGS" ]]; then
+      for ORG in $WORK_ORGS; do
+        for URL in "git@github.com:$ORG/**" "ssh://git@github.com/$ORG/**" "https://github.com/$ORG/**"; do
+          printf '[includeIf "hasconfig:remote.*.url:%s"]\n\tpath = ~/.gitconfig.work\n' "$URL"
+        done
+      done
+    fi
+  } >"$LOCAL_GITCONFIG"
+  if [[ -n "$WORK_EMAIL" && -n "$WORK_ORGS" ]]; then
+    printf '[user]\n\temail = %s\n' "$WORK_EMAIL" >"$HOME/.gitconfig.work"
+    echo "==> Using $WORK_EMAIL for repos in: $WORK_ORGS"
+  elif [[ -n "$WORK_EMAIL" ]]; then
+    echo "==> No organization given, so no work email set."
+  fi
+fi
+
+# 6. Per-machine SSH key for GitHub, protected by a passphrase kept in the Keychain.
 #    The key is named after the computer; you're asked for that name only when
 #    the key is first created. Typing a new name also renames the Mac.
 KEY="$HOME/.ssh/id_ed25519"

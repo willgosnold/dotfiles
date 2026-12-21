@@ -6,12 +6,35 @@ macOS setup: Homebrew packages and apps from a `Brewfile`, configs symlinked int
 
 ## Install
 
+The repo is private, so a new Mac needs `gh` signed in before it can clone:
+
 ```bash
-git clone https://github.com/willgosnold/dotfiles.git ~/dotfiles
+# 1. Homebrew (also installs git)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# 2. gh, signed in through the browser
+brew install gh
+gh auth login --web --git-protocol https
+
+# 3. Clone and run
+gh repo clone willgosnold/dotfiles ~/dotfiles
 ~/dotfiles/install.sh
 ```
 
-`install.sh` installs Homebrew if needed, runs `brew bundle`, symlinks the configs, makes Homebrew bash the login shell, and sets up an SSH key for GitHub. It's safe to re-run.
+When `gh auth login` asks **"Authenticate Git with your GitHub credentials?"**, answer **No**. "Yes" writes a `~/.gitconfig`, which Stow then refuses to replace. The `.gitconfig` in this repo sets up the same thing.
+
+`install.sh` runs `brew bundle`, symlinks the configs, makes Homebrew bash the login shell, sets up your work email, and sets up an SSH key for GitHub. It's safe to re-run.
+
+## Work email
+
+Commits use the personal no-reply address by default. Repos belonging to your work GitHub organization use your work email instead, in whatever folder they're cloned to.
+
+The first time it runs on a Mac, `install.sh` asks for a work email and the work GitHub organization(s); leave the email blank to skip. The answers go in `~/.gitconfig.local` and `~/.gitconfig.work`, which stay on the machine and out of this repo. A repo uses the work email when any of its remotes points to `github.com/<org>/`.
+
+- A new repo from `git init` uses the personal email until you add a remote.
+- Check which email a repo uses with `git config user.email`.
+- To change companies, delete `~/.gitconfig.local` and re-run `install.sh`, or edit the two files.
 
 ## SSH key
 
