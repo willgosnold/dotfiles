@@ -1,0 +1,24 @@
+[user]
+	name = Will Gosnold
+	email = 90176365+willgosnold@users.noreply.github.com
+
+[init]
+	defaultBranch = main
+
+[push]
+	# `git push` on a new branch creates and tracks origin/<branch>
+	autoSetupRemote = true
+
+[pull]
+	rebase = true
+
+[fetch]
+	prune = true
+
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential

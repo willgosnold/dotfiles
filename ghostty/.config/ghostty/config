@@ -1,0 +1,9 @@
+# Ghostty config — run `ghostty +show-config --default --docs` for all options.
+
+font-size = 14
+window-padding-x = 8
+window-padding-y = 8
+macos-option-as-alt = true
+
+# Login shell is bash (for agents); the terminal opens fish.
+command = /opt/homebrew/bin/fish -l

@@ -1,0 +1,10 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = true
+
+[directory]
+truncation_length = 3
+truncate_to_repo = true
+
+[cmd_duration]
+min_time = 2000
