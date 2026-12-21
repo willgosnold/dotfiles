@@ -32,7 +32,7 @@ Commits use the personal no-reply address by default. Repos belonging to your wo
 
 The first time it runs on a Mac, `install.sh` asks for a work email and the work GitHub organization(s); leave the email blank to skip. The answers go in `~/.gitconfig.local` and `~/.gitconfig.work`, which stay on the machine and out of this repo. A repo uses the work email when any of its remotes points to `github.com/<org>/`.
 
-- A new repo from `git init` uses the personal email until you add a remote.
+- A new repo from `git init` uses the personal email until you add a remote. If it turns out to be a work repo, add the remote, then run `fix-author` (a fish command) to re-author the unpushed commits with the work email. Commits already pushed are never touched.
 - Check which email a repo uses with `git config user.email`.
 - To change companies, delete `~/.gitconfig.local` and re-run `install.sh`, or edit the two files.
 
