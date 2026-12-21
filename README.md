@@ -6,17 +6,25 @@ macOS setup: Homebrew packages and apps from a `Brewfile`, configs symlinked int
 
 ## Install
 
-On a new Mac:
+On a new Mac, run these in Terminal one at a time.
 
-```bash
-# 1. Apple's Command Line Tools (git, compilers). Click Install in the dialog
-#    and wait for it to finish before going on.
-xcode-select --install
+1. Install Apple's Command Line Tools. Click **Install** in the dialog and wait for it to finish.
 
-# 2. Clone and run
-git clone https://github.com/willgosnold/dotfiles.git ~/dotfiles
-~/dotfiles/install.sh
-```
+   ```
+   xcode-select --install
+   ```
+
+2. Clone this repo.
+
+   ```
+   git clone https://github.com/willgosnold/dotfiles.git ~/dotfiles
+   ```
+
+3. Run the setup.
+
+   ```
+   ~/dotfiles/install.sh
+   ```
 
 `install.sh` installs Homebrew, runs `brew bundle`, symlinks the configs, makes Homebrew bash the login shell, sets up your work email, signs you in to GitHub with `gh` (in the browser), and sets up an SSH key. It's safe to re-run.
 
