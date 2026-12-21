@@ -30,10 +30,19 @@ Each top-level folder is a Stow package that mirrors `$HOME`:
 | `starship` | `~/.config/starship.toml`         |
 | `git`      | `~/.gitconfig`                    |
 | `ghostty`  | `~/.config/ghostty/config`        |
+| `mise`     | `~/.config/mise/config.toml`      |
+| `codex`    | `~/.codex/AGENTS.md` (global agent instructions) |
+| `claude`   | `~/.claude/CLAUDE.md` (imports the Codex `AGENTS.md`) |
 
 To add a package, create `<name>/` with the files at their paths relative to `$HOME`, then add `<name>` to `PACKAGES` in `install.sh`.
 
 If Stow reports a conflict, an existing file is in the way: move it aside (or into the package) and re-run.
+
+Always stow with `--no-folding` (as `install.sh` does). Without it, Stow links a whole directory like `~/.claude` when it doesn't exist yet, and everything the app writes there (sessions, tokens) lands in the repo:
+
+```bash
+stow --dir ~/dotfiles --target ~ --no-folding --restow <package>
+```
 
 ## Updating
 
